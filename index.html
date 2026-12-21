@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huzaifa Azhar: apps and projects</title>
+<meta name="description" content="Apps, plugins and a gym plan made by Huzaifa Azhar, each with its own page.">
+<meta property="og:title" content="Huzaifa Azhar: apps and projects">
+<meta property="og:description" content="Apps, plugins and a gym plan, each with its own page.">
+<meta property="og:url" content="https://huzaifaazhar.github.io/">
+<link rel="canonical" href="https://huzaifaazhar.github.io/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Gabarito; font-weight: 400 900; src: url(/fonts/gabarito.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #dfe5f0; color: #0b1437; font: 400 1.125rem/1.4 Gabarito, system-ui, sans-serif; }
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(max(23rem, 33.34vh), auto); min-height: 100vh; }
+.wall ul { display: contents; list-style: none; }
+
+header { grid-column: span 2; display: flex; flex-direction: column; padding: 2rem; }
+h1 { font-size: clamp(3.5rem, 7.6vw, 8.5rem); font-weight: 800; line-height: .86; letter-spacing: -.035em; margin-left: -.04em; }
+header p { font-size: 1.375rem; line-height: 1.3; max-width: 34ch; text-wrap: balance; margin-top: auto; padding-top: 2rem; }
+nav { display: flex; gap: 1.5rem; margin-top: 1rem; }
+nav a { color: inherit; font-weight: 600; padding: .25rem 0; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+nav a:hover { text-decoration-thickness: 4px; }
+
+/* One field per site, in that site's own icon colours */
+li { background: var(--field); color: var(--ink, #fff); }
+li a { position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem; color: inherit; text-decoration: none; overflow: hidden; }
+.mark { flex: 1; min-height: 0; margin-bottom: 1.5rem; }
+.mark svg { display: block; width: 100%; height: 100%; max-height: 13rem; overflow: visible; }
+h2 { font-size: 2rem; font-weight: 700; line-height: 1.05; letter-spacing: -.015em; }
+li p { margin-top: .4rem; max-width: 34ch; text-wrap: pretty; }
+.nyxkey { --field: #0b1437; grid-column: span 2; }
+.car { --field: linear-gradient(135deg, #ffb000, #ff7a1f); --ink: #2b1000; }
+.tare { --field: #0d6e6e; }
+.aurum { --field: #fff; --ink: #0a0a0a; }
+.gym { --field: #2b50ff; }
+.tweaks { --field: linear-gradient(#1cc4b2, #0a6d78 62%); }
+.plugins { --field: #c03f4e; }
+.dpi { --field: #12805c; grid-column: span 2; }
+
+.nyxkey h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; }
+.nyxkey p { font-size: 1.25rem; max-width: 22ch; }
+.nyxkey .mark { position: absolute; margin: 0; width: min(62%, 29rem); aspect-ratio: 1; right: -3rem; top: -3rem; }
+.nyxkey .mark svg { max-height: none; }
+.nyxkey h2 { margin-top: auto; }
+.nyxkey h2, .nyxkey p { position: relative; }
+
+/* Each mark does what its app does */
+.move { transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; transform-box: fill-box; transform-origin: center; }
+.nyxkey .move { transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.tare .move { transform-box: view-box; transform-origin: 100px 105px; transform: rotate(-22deg); }
+.plugins .move { opacity: .3; }
+.nyxkey a:is(:hover, :focus-visible) .move { transform: translate(420px, -420px); }
+.car a:is(:hover, :focus-visible) .move { transform: rotate(-14deg); }
+.tare a:is(:hover, :focus-visible) .move { transform: rotate(48deg); }
+.aurum a:is(:hover, :focus-visible) .move { transform: scale(2.1); }
+.gym a:is(:hover, :focus-visible) .move { transform: translateY(-30px); }
+.tweaks a:is(:hover, :focus-visible) .move { transform: scaleX(1.37); }
+.plugins a:is(:hover, :focus-visible) .move { opacity: 1; }
+.dpi a:is(:hover, :focus-visible) .move { transform: translateX(52px); }
+
+li a:is(:hover, :focus-visible) h2 { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
+li a:focus-visible { outline: 4px solid currentColor; outline-offset: -10px; }
+nav a:focus-visible { outline: 3px solid; outline-offset: 4px; }
+
+@media (max-width: 68rem) {
+  .wall { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(23rem, auto); }
+  .wall header { min-height: 0; }
+  h1 { font-size: clamp(3.5rem, 15vw, 8.5rem); }
+}
+@media (max-width: 38rem) {
+  .wall { display: block; }
+  header, li a { padding: 1.5rem; }
+  header p { padding-top: 3.5rem; }
+  li a { min-height: 19rem; }
+  .mark svg { height: 9rem; }
+  .nyxkey a { min-height: 24rem; }
+  .nyxkey .mark { width: 17rem; }
+  .nyxkey .mark svg { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .move, .nyxkey .move { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wall">
+  <header>
+    <h1>Huzaifa Azhar</h1>
+    <p>Apps, plugins and a gym plan I made. Pick one to open its page.</p>
+    <nav aria-label="Elsewhere"><a href="https://github.com/HuzaifaAzhar">GitHub</a><a href="https://huzaifaazhar.framer.website">Portfolio</a></nav>
+  </header>
+  <ul>
+    <li class="nyxkey"><a href="/nyxkey/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="180 170 680 680"><mask id="bite" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path fill="#fff" d="M0 0h1024v1024H0z"/><circle class="move" cx="647" cy="377" r="198"/></mask><circle cx="512" cy="512" r="330" fill="#6ff0c6" mask="url(#bite)"/><circle class="move" cx="647" cy="377" r="139" fill="#effff9"/></svg></span>
+      <h2>Nyxkey</h2>
+      <p>A password manager that works offline. For iPhone and Android.</p>
+    </a></li>
+    <li class="car"><a href="/carplay-video-player/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="4 8 192 166"><rect x="4" y="8" width="192" height="124" rx="20" fill="#fff"/><path d="M80 38v64l54-32z" fill="#ff6a14"/><path class="move" d="M28 162q72-24 144 0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg></span>
+      <h2>Car Video</h2>
+      <p>Your videos and YouTube on the CarPlay screen. For iPhones with TrollStore.</p>
+    </a></li>
+    <li class="tare"><a href="/weight-logger/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="4 8 192 128"><g stroke="#d5ecea" stroke-width="5" stroke-linecap="round"><path d="M34.3 122.6L13.1 128.3" stroke-width="8"/><path d="M24.5 113.3L10.5 114.8"/><path d="M24.1 101.7L10.1 101.1"/><path d="M25.5 90.2L11.7 87.4"/><path d="M28.6 79.0L15.4 74.2"/><path d="M33.4 68.4L21.1 61.7"/><path d="M46.1 63.6L28.6 50.2" stroke-width="8"/><path d="M47.4 50.1L37.8 40.0"/><path d="M56.4 42.7L48.4 31.3"/><path d="M66.4 36.8L60.2 24.3"/><path d="M77.1 32.5L72.9 19.2"/><path d="M88.4 29.9L86.3 16.0"/><path d="M100.0 37.0L100.0 15.0" stroke-width="8"/><path d="M111.6 29.9L113.7 16.0"/><path d="M122.9 32.5L127.1 19.2"/><path d="M133.6 36.8L139.8 24.3"/><path d="M143.6 42.7L151.6 31.3"/><path d="M152.6 50.1L162.2 40.0"/><path d="M153.9 63.6L171.4 50.2" stroke-width="8"/><path d="M166.6 68.4L178.9 61.7"/><path d="M171.4 79.0L184.6 74.2"/><path d="M174.5 90.2L188.3 87.4"/><path d="M175.9 101.7L189.9 101.1"/><path d="M175.5 113.3L189.5 114.8"/><path d="M165.7 122.6L186.9 128.3" stroke-width="8"/></g><g class="move"><path d="M100 105V36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><circle cx="100" cy="105" r="16" fill="#fff"/></svg></span>
+      <h2>Tare</h2>
+      <p>Log your weight and follow the trend, not the daily swings. For iPhone.</p>
+    </a></li>
+    <li class="aurum"><a href="/music-dl/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 142 142"><circle cx="71" cy="71" r="60" fill="none" stroke="#0a0a0a" stroke-width="22"/><path d="M120 0h22v142h-22z" fill="#0a0a0a"/><circle class="move" cx="71" cy="71" r="14" fill="#0a0a0a"/></svg></span>
+      <h2>Aurum</h2>
+      <p>Plays and downloads music from your Navidrome server. For iPhone.</p>
+    </a></li>
+    <li class="gym"><a href="/Gym-Plan/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 220 150"><path d="M66 74v76M154 74v76" stroke="#6f88ff" stroke-width="10"/><g class="move"><path d="M4 76h212" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="24" y="36" width="18" height="80" rx="6" fill="#ffb84d"/><rect x="178" y="36" width="18" height="80" rx="6" fill="#ffb84d"/><rect x="10" y="50" width="11" height="52" rx="5" fill="#fff"/><rect x="199" y="50" width="11" height="52" rx="5" fill="#fff"/></g></svg></span>
+      <h2>Gym Plan</h2>
+      <p>Five days of workouts, with a diagram for every exercise. Opens in your browser.</p>
+    </a></li>
+    <li class="tweaks"><a href="/roothide-tweaks/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 176 142"><path d="M0 0h20v40h40V0h20v102H60V58H20v44H0zM94 0h82v18h-31v84h-20V18H94z" fill="#fff"/><rect class="move" x="24" y="128" width="128" height="13" rx="6.5" fill="#fff"/></svg></span>
+      <h2>Huzaifa’s Tweaks</h2>
+      <p>A Sileo source for jailbroken iPhones, with QuickSnap, LockProtect and others.</p>
+    </a></li>
+    <li class="plugins"><a href="/DiscordPlugin/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="4 0 252 150"><g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"><path class="move" d="M172 8l-18 134M222 8l-18 134M140 50h108M134 100h108"/><path class="front" d="M50 8L32 142M100 8L82 142M18 50h108M12 100h108"/></g></svg></span>
+      <h2>Unbound plugins</h2>
+      <p>Add-ons for Unbound, the Discord mod, on iPhone and Android.</p>
+    </a></li>
+    <li class="dpi"><a href="/goodbyedpi-ios/">
+      <span class="mark" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 440 110"><g fill="#fff"><rect y="0" width="54" height="94" rx="12"/><rect x="62" width="54" height="94" rx="12"/></g><g class="move" fill="#a0cdbe"><rect x="148" y="16" width="54" height="94" rx="12"/><rect x="210" y="16" width="54" height="94" rx="12"/><rect x="272" y="16" width="54" height="94" rx="12"/><rect x="334" y="16" width="54" height="94" rx="12"/></g></svg></span>
+      <h2>GoodbyeDPI</h2>
+      <p>Gets past website filters by splitting the first packet. For iPhones with TrollStore.</p>
+    </a></li>
+  </ul>
+</main>
+</body>
+</html>
